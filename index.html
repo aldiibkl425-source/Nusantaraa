@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nusantara Airlines RP</title>
+
+<style>
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{
+margin:0;
+min-height:100vh;
+background:linear-gradient(135deg,#b00000,#ffffff);
+display:flex;
+justify-content:center;
+align-items:center;
+color:#fff
+}
+.container{
+width:92%;
+max-width:420px;
+background:linear-gradient(180deg,#000,#222);
+border-radius:18px;
+padding:20px;
+text-align:center;
+box-shadow:0 0 25px rgba(0,0,0,.6)
+}
+.logo{
+width:120px;
+margin:0 auto 10px;
+animation:spin 4s ease-in-out infinite
+}
+@keyframes spin{
+0%{transform:scale(1)}
+50%{transform:scale(1.08)}
+100%{transform:scale(1)}
+}
+h1{margin:10px 0}
+p{font-size:14px;opacity:.9}
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:12px;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+background:linear-gradient(90deg,#d00000,#ff4444);
+color:white
+}
+button:hover{opacity:.85}
+.hidden{display:none}
+.quiz-q{margin:15px 0;font-size:15px}
+.answer{
+background:#fff;
+color:#000;
+margin-top:8px
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" src="engine.mp3" autoplay loop></audio>
+
+<div class="container">
+
+<!-- HOME -->
+<div id="home">
+<img src="logo.png" class="logo">
+<h1>Nusantara Airlines</h1>
+<p>Pengen cari roleplay yang asik dan absurd?<br>
+Nusantara airlines lah</p>
+<p>Pencet tombol gabung untuk bergabung ke nusantara airlines<br>
+Baca rules dan roleplay nya ya!</p>
+<button onclick="startQuiz()">Gabung</button>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="hidden">
+<h1>Quiz Aviation</h1>
+<div id="quizBox"></div>
+</div>
+
+<!-- MENU -->
+<div id="menu" class="hidden">
+<h1>Menu</h1>
+<button onclick="showRules()">Rules</button>
+<button onclick="showRP()">Roleplay</button>
+</div>
+
+<!-- RULES -->
+<div id="rules" class="hidden">
+<h1>Rules</h1>
+<p>
+⚠️Pelanggaran⚠️<br>
+PL1 - peringatan<br>
+PL2 - peringatan ringan<br>
+PL3 - peringatan berat<br>
+PL4 - ban sementara<br>
+PL5 - ban permanen<br><br>
+
+Peraturan grup:<br>
+1. dilarang berkata kasar<br>
+2. dilarang kirim stiker kartel/jomok<br>
+3. dilarang voice call tanpa seizin admin<br>
+4. dilarang troll saat rp<br>
+5. dilarang rusuh<br>
+6. dilarang bahas yang aneh aneh<br>
+7. jangan promosi grup apapun
+</p>
+<button onclick="backMenu()">Kembali</button>
+</div>
+
+<!-- ROLEPLAY -->
+<div id="rp" class="hidden">
+<h1>Roleplay</h1>
+<p>
+Pilot<br>
+ATC<br>
+Air Force<br>
+Ground Crew
+</p>
+<button onclick="joinWA()">Join</button>
+<button onclick="backMenu()">Kembali</button>
+</div>
+
+</div>
+
+<script>
+const quizData=[
+{q:"Apa arti ATC?",a:["Air Traffic Control","Airline Team Crew","Aviation Tech Core"],c:0},
+{q:"ICAO singkatan dari?",a:["International Civil Aviation Organization","International Cargo Aviation Office","Internal Civil Air Office"],c:0},
+{q:"Runway digunakan untuk?",a:["Parkir","Takeoff & Landing","Maintenance"],c:1},
+{q:"Pesawat komersial butuh izin siapa?",a:["ATC","Pilot lain","Penumpang"],c:0},
+{q:"Bandara di kode ICAO pakai?",a:["4 huruf","3 angka","5 huruf"],c:0},
+{q:"Contoh pesawat narrow-body?",a:["A320","A380","B747"],c:0},
+{q:"Apa fungsi Ground Crew?",a:["Urus darat","Ngatur radar","Nerbangin pesawat"],c:0},
+{q:"Avgeek itu?",a:["Pecinta aviasi","Pilot militer","Teknisi bandara"],c:0}
+];
+
+let current=0;
+
+function hideAll(){
+["home","quiz","menu","rules","rp"].forEach(id=>{
+document.getElementById(id).classList.add("hidden");
+});
+}
+
+function startQuiz(){
+hideAll();
+document.getElementById("quiz").classList.remove("hidden");
+current=0;
+loadQuiz();
+}
+
+function loadQuiz(){
+const q=quizData[current];
+let html=`<div class="quiz-q">${current+1}. ${q.q}</div>`;
+q.a.forEach((ans,i)=>{
+html+=`<button class="answer" onclick="check(${i})">${ans}</button>`;
+});
+document.getElementById("quizBox").innerHTML=html;
+}
+
+function check(i){
+if(i===quizData[current].c){
+current++;
+if(current<quizData.length){
+loadQuiz();
+}else{
+hideAll();
+document.getElementById("menu").classList.remove("hidden");
+}
+}else{
+alert("Salah! Ulang dari awal.");
+startQuiz();
+}
+}
+
+function showRules(){
+hideAll();
+document.getElementById("rules").classList.remove("hidden");
+}
+
+function showRP(){
+hideAll();
+document.getElementById("rp").classList.remove("hidden");
+}
+
+function backMenu(){
+hideAll();
+document.getElementById("menu").classList.remove("hidden");
+}
+
+function joinWA(){
+window.location.href="https://chat.whatsapp.com/ICGxC1F7haWEfjUfeHOk5N";
+}
+</script>
+
+</body>
+</html>
